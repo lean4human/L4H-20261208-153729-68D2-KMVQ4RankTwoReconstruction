@@ -24,6 +24,30 @@
           "value": "这一重构问题考察所有极大理想处的剩余代数是否保留了足够的乘法信息来确定原秩二代数。有限局部环上的例子揭示了平方为零的系数如何影响非零幂等元的存在性。"
         }
       },
+      "review": {
+        "boundary_cases": "Over a field the fibre at zero gives the original algebra. The finite local counterexample with nilpotents exercises the full assertion at its unique maximal ideal.",
+        "correspondence": {
+          "conclusion": "The affirmative reconstruction claim asks for a multiplicative R-linear bijection between A and B.",
+          "correspondence": "A rank-two basis transports multiplication and natural basis data to R squared. Ideal times module is the coordinate ideal submodule there. Coefficient reduction computes the quotient product on all representatives.",
+          "definitions": "A natural basis on each free rank-two module has zero mixed products. Perfection is the full span of products. The quotient is V/IV with the induced multiplication.",
+          "hypotheses": "A and B are perfect rank-two free evolution algebras over the same commutative R. At every maximal ideal the two actual quotient products are isomorphic over the residue ring.",
+          "reviewer": "site-review-h1N-lZVYDGW_ob-SYTCKZLMlpifrBIGIwk3t3chm8Ag",
+          "scope": "The frozen target selects the perfect free rank-two reconstruction clause. The nonfree definition and the perfection, natural-basis uniqueness and category parts of Question 4 are distinct tasks.",
+          "source_statement": "arXiv:2610.22248v1, §2.2.1, p. 21, Question 4, the sentence asking whether reductions at maximal ideals determine E."
+        },
+        "dependencies": "The frozen Target.lean uses Mathlib free modules, bilinear maps and ideal quotients. The pinned upstream module proves the representative formula and supplies a complete disproof.",
+        "domains": "Every commutative coefficient ring in Lean Type and every perfect evolution product on its free module of rank two.",
+        "evidence": {
+          "audit_sha256": "7e4b611a07dced1b232d4f73fd20f1c74edcc438e60a287ffb9d6000169a37d1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "184cb7839d3a5e6f631cc0fd786e9ca2cd2988b8074760e3476486f46ab944ad"
+        },
+        "nonvacuity": "Both unit two-cycle products are perfect, and both have the same multiplications in all maximal-ideal quotients. A nonzero idempotent exists in exactly one.",
+        "preparer": "site-publication-e09a35a23cbbcf21b179272a7055e24e60878352",
+        "reviewer": "site-review-h1N-lZVYDGW_ob-SYTCKZLMlpifrBIGIwk3t3chm8Ag",
+        "source_sha256": "8b4776f791d0f0bb9f76def2b8d01490a83452379157a69190e0a47dfc9969a7",
+        "target_digest": "9dd44c69a0e9b015928e43a570f9ca039768524fd5a53b5772fc47f0112bdf4a"
+      },
       "source": {
         "authors": [
           "Ivan Kaygorodov",
@@ -36,7 +60,7 @@
         "revision": "e09a35a23cbbcf21b179272a7055e24e60878352",
         "sha256": "8b4776f791d0f0bb9f76def2b8d01490a83452379157a69190e0a47dfc9969a7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9dd44c69a0e9b015928e43a570f9ca039768524fd5a53b5772fc47f0112bdf4a"
     }
   }
