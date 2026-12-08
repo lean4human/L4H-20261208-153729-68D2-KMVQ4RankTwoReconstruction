@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-153729-68D2-KMVQ4RankTwoReconstruction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $R$ be a commutative ring and let $A$ and $B$ be perfect evolution $R$-algebras whose underlying $R$-modules are free of rank two. Suppose that for every maximal ideal $\\mathfrak m$ of $R$, the quotient algebras $A/\\mathfrak m A$ and $B/\\mathfrak m B$ are isomorphic over $R/\\mathfrak m$. Must $A$ and $B$ be isomorphic over $R$?",
+          "title": "KMV Question 4 on reconstructing perfect free rank-two evolution algebras from maximal-ideal fibres",
+          "value": "The reconstruction question tests whether the residue algebras at every maximal ideal retain enough multiplication data to recover the original algebra in rank two. The finite local example isolates the effect of a square-zero coefficient on nonzero idempotents."
+        },
+        "zh": {
+          "statement": "设 $R$ 为交换环，$A$ 和 $B$ 为完美进化 $R$-代数，其底层 $R$-模均为秩二自由模。假设对 $R$ 的每个极大理想 $\\mathfrak m$，商代数 $A/\\mathfrak m A$ 与 $B/\\mathfrak m B$ 在 $R/\\mathfrak m$ 上同构。问 $A$ 与 $B$ 在 $R$ 上是否必然同构？",
+          "title": "KMV 问题 4：由极大理想剩余纤维重构有限自由秩二完美进化代数",
+          "value": "这一重构问题考察所有极大理想处的剩余代数是否保留了足够的乘法信息来确定原秩二代数。有限局部环上的例子揭示了平方为零的系数如何影响非零幂等元的存在性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan Kaygorodov",
+          "Cándido Martín González",
+          "Antonio Viruel"
+        ],
+        "locator": "§2.2.1, Question 4, p. 21, the question “Do the reductions E / 𝔪E at maximal ideals determine E?” taken for perfect free rank-two evolution algebras.",
+        "path": "README.md",
+        "prior_credit": "The survey attributes Question 4 to Dolores Martín Barquero and Cándido Martín González and cites Cabrera Casado, Martín Barquero and Martín González as reference [16]. Their arXiv:2204.08410v1, §4.2 and Theorem 1(2), classify the two-cycle family over domains. Over the integers localized at 3, unit parameters 4 and 1 give identical residue products, while neither 1/4 nor 1/16 is a cube because the 2-adic valuations are −2 and −4. The cited criterion thus implies a counterexample. TrureTuring at 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea supplies a Lean refutation using a finite nonreduced local ring, the dual numbers over the field with three elements. A multiplicative linear equivalence would preserve the existence of a nonzero idempotent. The exact finite witness's publication priority is unverified.",
+        "revision": "e09a35a23cbbcf21b179272a7055e24e60878352",
+        "sha256": "8b4776f791d0f0bb9f76def2b8d01490a83452379157a69190e0a47dfc9969a7"
+      },
+      "state": "preparing",
+      "target_digest": "9dd44c69a0e9b015928e43a570f9ca039768524fd5a53b5772fc47f0112bdf4a"
+    }
+  }
 }
