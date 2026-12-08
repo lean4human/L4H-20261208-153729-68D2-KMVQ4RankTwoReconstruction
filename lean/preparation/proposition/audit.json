@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero ring gives the trivial module. Over a field the maximal ideal zero gives back the original algebra.",
+      "clause": "perfect-free-rank-two",
+      "conclusion": "The implication compares the two algebra products over their common base ring.",
+      "definitions": "A basis identifies each underlying rank-two free module with the two-coordinate module. Transport its product and natural basis along this equivalence.",
+      "dependencies": "The ring and module structures use Mathlib CommRing, Basis, LinearMap and Submodule.span.",
+      "hypotheses": "Both structures have bilinear multiplication, a natural basis and the requirement that the span of products is the full module.",
+      "nonvacuity": "The two-cycle products with unit parameters have square vectors spanning both natural basis directions.",
+      "quantifiers": "The quantifier ranges over each commutative ring and every pair of structures over the same ring.",
+      "scope_and_credit": "The title and both statements specify the perfect free rank-two case of the survey reconstruction clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition applies over rings with zero divisors and uses the span condition directly.",
+      "clause": "natural-basis-and-perfection",
+      "conclusion": "The recorded basis witnesses the evolution algebra structure. Neither the premise nor the conclusion requires the equivalence to preserve that chosen basis.",
+      "definitions": "The linear map in each variable gives bilinearity. Zero mixed products imply commutativity by expansion in the natural basis.",
+      "dependencies": "Mathlib Basis, bilinear LinearMap and Submodule.span supply these algebraic definitions.",
+      "hypotheses": "The span is taken over all values of the bilinear product and is required to equal the entire carrier.",
+      "nonvacuity": "In the two-cycle examples the squares are f and t times e, with t a unit.",
+      "quantifiers": "Each structure records one natural basis indexed by Fin 2. The natural condition tests both ordered pairs of distinct entries.",
+      "scope_and_credit": "The preprint 2204.08410v1 uses this notion of perfection for its rank-two classification over domains.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quotient at zero over a field recovers the original product. All maximal ideals of the dual numbers contain the nilpotent epsilon.",
+      "clause": "all-maximal-ideal-quotients",
+      "conclusion": "The quotient products act on representatives by taking the image of the original product under the quotient projection.",
+      "definitions": "The carrier is the actual quotient by I times the full module. Its multiplication reduces the coordinate table and transports it through the coefficient reduction equivalence.",
+      "dependencies": "Mathlib ideal quotients and coordinatewise coefficient reduction give the quotient model. The fixed upstream quotientProduct_mk verifies the formula on representatives.",
+      "hypotheses": "At each maximal I the bijection is linear over S/I and preserves both induced products for all inputs.",
+      "nonvacuity": "For the counterexample the reduced products agree on the quotient and the identity map supplies the fibre equivalence.",
+      "quantifiers": "The premise applies to every maximal ideal of the same base ring. A separate multiplicative equivalence may be chosen at each ideal.",
+      "scope_and_credit": "This is the question at arXiv:2610.22248v1, §2.2.1, p. 21, on determination by reductions at maximal ideals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite local counterexample has one maximal ideal. The target retains all commutative base rings.",
+      "clause": "global-isomorphism",
+      "conclusion": "The frozen target is the affirmative implication. The independent Lean check establishes its literal negation.",
+      "definitions": "The global map is a linear equivalence over S preserving the product for every pair of elements.",
+      "dependencies": "The fixed TrureTuring result uses the dual numbers over the three-element field. Linear multiplicative equivalence preserves nonzero idempotents.",
+      "hypotheses": "Both products are perfect and free of rank two, and their quotient products satisfy the hypothesis at every maximal ideal.",
+      "nonvacuity": "At parameter 1, (1,1) is a nonzero idempotent. At parameter 1 plus epsilon, the characteristic-three cube relation excludes any nonzero idempotent.",
+      "quantifiers": "For any pair satisfying all local comparisons, the assertion asks for one global isomorphism.",
+      "scope_and_credit": "The prior domain criterion yields a different counterexample over the integers localized at 3. The publication priority for the exact finite witness remains unverified.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "184cb7839d3a5e6f631cc0fd786e9ca2cd2988b8074760e3476486f46ab944ad",
+  "repository": "lean4human/L4H-20261208-153729-68D2-KMVQ4RankTwoReconstruction",
+  "reviewer_operation": "site-review-h1N-lZVYDGW_ob-SYTCKZLMlpifrBIGIwk3t3chm8Ag",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed survey asks the reconstruction question in §2.2.1, Question 4, p. 21 and attributes Question 4 to D. Martín Barquero and C. Martín González. The published bilingual statement specifies its perfect free rank-two restriction, faithfully represented by the frozen Lean target. Choosing a rank-two basis transports arbitrary structures to the free coordinate module. The quotient model computes the induced product on the actual ideal-times-module quotient. The hypothesis compares the quotients over S/I at all maximal I. The conclusion is one multiplicative linear equivalence over S. The survey cites the earlier classification over domains. Its cube criterion for parameters 4 and 1 in the integers localized at 3 excludes a global isomorphism because the 2-adic valuations of 1/4 and 1/16 are not divisible by 3, while the parameters have the same residue. The separately credited fixed Lean declaration refutes this very proposition using dual numbers over the three-element field.",
+  "source_digest": "8b4776f791d0f0bb9f76def2b8d01490a83452379157a69190e0a47dfc9969a7",
+  "target_id": "proposition"
+}

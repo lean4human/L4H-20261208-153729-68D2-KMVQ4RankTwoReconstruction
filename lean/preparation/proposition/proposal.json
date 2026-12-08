@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R$ be a commutative ring and let $A$ and $B$ be perfect evolution $R$-algebras whose underlying $R$-modules are free of rank two.",
+      "id": "perfect-free-rank-two",
+      "lean_fragment": "∀ (S : Type) [CommRing S], ∀ A B : KMVPerfectEvolution S,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each algebra has a natural basis of two elements, with zero products between distinct basis elements. Perfection means that the $R$-linear span of all products is the entire algebra.",
+      "id": "natural-basis-and-perfection",
+      "lean_fragment": "natural : ∀ i j, i ≠ j → mul (basis i) (basis j) = 0\n  perfect : Submodule.span S (Set.range fun xy : (Fin 2 → S) × (Fin 2 → S) => mul xy.1 xy.2) = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that for every maximal ideal $\\mathfrak m$ of $R$, the quotient algebras $A/\\mathfrak m A$ and $B/\\mathfrak m B$ are isomorphic over $R/\\mathfrak m$.",
+      "id": "all-maximal-ideal-quotients",
+      "lean_fragment": "(∀ I : Ideal S, I.IsMaximal →\n      kmvMultiplicativelyEquivalent (S ⧸ I) (kmvQuotientProduct I A.mul) (kmvQuotientProduct I B.mul))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $A$ and $B$ be isomorphic over $R$?",
+      "id": "global-isomorphism",
+      "lean_fragment": "kmvMultiplicativelyEquivalent S A.mul B.mul",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e09a35a23cbbcf21b179272a7055e24e60878352",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the reconstruction question precise for perfect free rank-two evolution algebras over a common commutative ring.",
+      "credit": "The 2026 survey by Ivan Kaygorodov, Cándido Martín González and Antonio Viruel attributes Question 4 to Dolores Martín Barquero and Cándido Martín González. Theorem 1(2) of Cabrera Casado, Martín Barquero and Martín González yields the domain counterexample. The fixed TrureTuring result formalizes a finite local example over the dual numbers over the field with three elements.",
+      "motivation": "Do all maximal-ideal residue algebras determine the original product up to isomorphism?",
+      "statement": "Let $R$ be a commutative ring and let $A$ and $B$ be perfect evolution $R$-algebras whose underlying $R$-modules are free of rank two. Suppose that for every maximal ideal $\\mathfrak m$ of $R$, the quotient algebras $A/\\mathfrak m A$ and $B/\\mathfrak m B$ are isomorphic over $R/\\mathfrak m$. Must $A$ and $B$ be isomorphic over $R$?",
+      "title": "KMV Question 4 on reconstructing perfect free rank-two evolution algebras from maximal-ideal fibres"
+    },
+    "zh": {
+      "contribution": "冻结目标用同一交换环上的完美自由秩二进化代数精确表述这一重构问题。",
+      "credit": "Ivan Kaygorodov、Cándido Martín González 和 Antonio Viruel 的 2026 年综述把问题 4 归于 Dolores Martín Barquero 和 Cándido Martín González。Cabrera Casado、Martín Barquero 和 Martín González 的定理 1(2) 可推出整环上的反例。固定版本的 TrureTuring 声明形式化了三元域上对偶数环的有限局部反例。",
+      "motivation": "极大理想处的全部剩余代数能否确定原代数的同构类？",
+      "statement": "设 $R$ 为交换环，$A$ 和 $B$ 为完美进化 $R$-代数，其底层 $R$-模均为秩二自由模。假设对 $R$ 的每个极大理想 $\\mathfrak m$，商代数 $A/\\mathfrak m A$ 与 $B/\\mathfrak m B$ 在 $R/\\mathfrak m$ 上同构。问 $A$ 与 $B$ 在 $R$ 上是否必然同构？",
+      "title": "KMV 问题 4：由极大理想剩余纤维重构有限自由秩二完美进化代数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-153729-68D2-KMVQ4RankTwoReconstruction",
+  "review_scope": {
+    "boundary_cases": "Over a field the fibre at zero gives the original algebra. The finite local counterexample with nilpotents exercises the full assertion at its unique maximal ideal.",
+    "correspondence": {
+      "conclusion": "The affirmative reconstruction claim asks for a multiplicative R-linear bijection between A and B.",
+      "correspondence": "A rank-two basis transports multiplication and natural basis data to R squared. Ideal times module is the coordinate ideal submodule there. Coefficient reduction computes the quotient product on all representatives.",
+      "definitions": "A natural basis on each free rank-two module has zero mixed products. Perfection is the full span of products. The quotient is V/IV with the induced multiplication.",
+      "hypotheses": "A and B are perfect rank-two free evolution algebras over the same commutative R. At every maximal ideal the two actual quotient products are isomorphic over the residue ring.",
+      "reviewer": "site-review-h1N-lZVYDGW_ob-SYTCKZLMlpifrBIGIwk3t3chm8Ag",
+      "scope": "The frozen target selects the perfect free rank-two reconstruction clause. The nonfree definition and the perfection, natural-basis uniqueness and category parts of Question 4 are distinct tasks.",
+      "source_statement": "arXiv:2610.22248v1, §2.2.1, p. 21, Question 4, the sentence asking whether reductions at maximal ideals determine E."
+    },
+    "dependencies": "The frozen Target.lean uses Mathlib free modules, bilinear maps and ideal quotients. The pinned upstream module proves the representative formula and supplies a complete disproof.",
+    "domains": "Every commutative coefficient ring in Lean Type and every perfect evolution product on its free module of rank two.",
+    "nonvacuity": "Both unit two-cycle products are perfect, and both have the same multiplications in all maximal-ideal quotients. A nonzero idempotent exists in exactly one.",
+    "preparer": "site-publication-e09a35a23cbbcf21b179272a7055e24e60878352",
+    "reviewer": "site-review-h1N-lZVYDGW_ob-SYTCKZLMlpifrBIGIwk3t3chm8Ag",
+    "source_sha256": "8b4776f791d0f0bb9f76def2b8d01490a83452379157a69190e0a47dfc9969a7",
+    "target_digest": "9dd44c69a0e9b015928e43a570f9ca039768524fd5a53b5772fc47f0112bdf4a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan Kaygorodov",
+      "Cándido Martín González",
+      "Antonio Viruel"
+    ],
+    "locator": "§2.2.1, Question 4, p. 21, the question “Do the reductions E / 𝔪E at maximal ideals determine E?” taken for perfect free rank-two evolution algebras.",
+    "path": "README.md",
+    "prior_credit": "The survey attributes Question 4 to Dolores Martín Barquero and Cándido Martín González and cites Cabrera Casado, Martín Barquero and Martín González as reference [16]. Their arXiv:2204.08410v1, §4.2 and Theorem 1(2), classify the two-cycle family over domains. Over the integers localized at 3, unit parameters 4 and 1 give identical residue products, while neither 1/4 nor 1/16 is a cube because the 2-adic valuations are −2 and −4. The cited criterion thus implies a counterexample. TrureTuring at 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea supplies a Lean refutation using a finite nonreduced local ring, the dual numbers over the field with three elements. A multiplicative linear equivalence would preserve the existence of a nonzero idempotent. The exact finite witness's publication priority is unverified.",
+    "revision": "e09a35a23cbbcf21b179272a7055e24e60878352",
+    "sha256": "8b4776f791d0f0bb9f76def2b8d01490a83452379157a69190e0a47dfc9969a7"
+  },
+  "source_digest": "8b4776f791d0f0bb9f76def2b8d01490a83452379157a69190e0a47dfc9969a7",
+  "sources": {
+    "README.md": {
+      "sha256": "8b4776f791d0f0bb9f76def2b8d01490a83452379157a69190e0a47dfc9969a7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Module.Torsion.Basic\nimport Mathlib.LinearAlgebra.StdBasis\nimport Mathlib.RingTheory.Ideal.Quotient.Basic\n\n/-!\nAdapted from the TrureTuring Mathlib formalization by the Omega Institute.\nUpstream commit 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea, Apache-2.0.\nThe target keeps its definitions of the free module and the induced quotient product.\n-/\n\nopen Module\n\nprivate abbrev V (S : Type*) := Fin 2 → S\n\nprivate abbrev Product (S : Type*) [CommRing S] :=\n  V S →ₗ[S] V S →ₗ[S] V S\n\n/-- A perfect evolution product on the free rank-two module, with its natural basis. -/\nstructure KMVPerfectEvolution (S : Type*) [CommRing S] where\n  mul : (Fin 2 → S) →ₗ[S] (Fin 2 → S) →ₗ[S] (Fin 2 → S)\n  basis : Basis (Fin 2) S (Fin 2 → S)\n  natural : ∀ i j, i ≠ j → mul (basis i) (basis j) = 0\n  perfect : Submodule.span S (Set.range fun xy : (Fin 2 → S) × (Fin 2 → S) => mul xy.1 xy.2) = ⊤\n\n/-- Isomorphism of the bilinear products by a linear equivalence of their common carrier. -/\ndef kmvMultiplicativelyEquivalent (S : Type*) [CommRing S]\n    {M : Type*} [AddCommGroup M] [Module S M] (μ ν : M →ₗ[S] M →ₗ[S] M) : Prop :=\n  ∃ F : M ≃ₗ[S] M, ∀ x y, F (μ x y) = ν (F x) (F y)\n\nprivate noncomputable abbrev standardBasis (S : Type*) [CommRing S] : Basis (Fin 2) S (V S) :=\n  Pi.basisFun S (Fin 2)\n\nprivate noncomputable def fromTable {S : Type*} [CommRing S]\n    (table : Fin 2 → Fin 2 → V S) : Product S :=\n  (standardBasis S).constr S fun i => (standardBasis S).constr S (table i)\n\nprivate abbrev coordinateIdeal {S : Type*} [CommRing S] (I : Ideal S) : Ideal (V S) :=\n  Ideal.pi fun _ : Fin 2 => I\n\n/-- The coordinatewise ideal submodule of the free module is exactly IV. -/\nprivate theorem smul_top_eq_coordinateIdeal {S : Type*} [CommRing S] (I : Ideal S) :\n    I • (⊤ : Submodule S (V S)) = (coordinateIdeal I).restrictScalars S := by\n  apply le_antisymm\n  · refine Submodule.smul_le.mpr fun r hr x _ => (Ideal.mem_pi _ _).mpr fun i => ?_\n    exact I.mul_mem_right (x i) hr\n  · intro x hx\n    have hx' : ∀ i, x i ∈ I := (Ideal.mem_pi _ x).mp hx\n    rw [← (standardBasis S).sum_repr x]\n    exact Submodule.sum_mem _ fun i _ =>\n      Submodule.smul_mem_smul (by simpa using hx' i) Submodule.mem_top\n\n/-- The actual module quotient V/IV. -/\nabbrev KMVQuotientModule {S : Type*} [CommRing S] (I : Ideal S) :=\n  (Fin 2 → S) ⧸ (I • (⊤ : Submodule S (Fin 2 → S)))\n\nprivate def reduce {S : Type*} [CommRing S] (I : Ideal S) (x : V S) : V (S ⧸ I) :=\n  fun i => Ideal.Quotient.mk I (x i)\n\n/-- Coefficient reduction identifies V/IV with (S/I)². -/\nprivate noncomputable def quotientModel {S : Type*} [CommRing S] (I : Ideal S) :\n    KMVQuotientModule I ≃ₗ[S ⧸ I] V (S ⧸ I) where\n  toAddEquiv :=\n    (Submodule.quotEquivOfEq _ _ (smul_top_eq_coordinateIdeal I)).toAddEquiv.trans\n      (Ideal.piQuotEquiv (Fin 2) I).toAddEquiv\n  map_smul' := by\n    rintro ⟨a⟩ ⟨x⟩\n    change reduce I (a • x) = Ideal.Quotient.mk I a • reduce I x\n    funext i\n    exact map_mul (Ideal.Quotient.mk I) a (x i)\n\n/-- Extend the reduced multiplication table bilinearly over S/I. -/\nprivate noncomputable def residueProduct {S : Type*} [CommRing S] (I : Ideal S)\n    (μ : Product S) : Product (S ⧸ I) :=\n  fromTable fun i j => reduce I (μ (standardBasis S i) (standardBasis S j))\n\n/-- Multiplication on the actual quotient module, expressed via the linear equivalence\nto the coordinate model. -/\nnoncomputable def kmvQuotientProduct {S : Type*} [CommRing S] (I : Ideal S)\n    (μ : (Fin 2 → S) →ₗ[S] (Fin 2 → S) →ₗ[S] (Fin 2 → S)) :\n    KMVQuotientModule I →ₗ[S ⧸ I] KMVQuotientModule I →ₗ[S ⧸ I] KMVQuotientModule I :=\n  let q := quotientModel I\n  (q.symm.arrowCongr q.symm).toLinearMap.comp ((residueProduct I μ).comp q.toLinearMap)\n\n/-- The perfect free rank-two restriction of the reconstruction clause in Question 4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S : Type) [CommRing S], ∀ A B : KMVPerfectEvolution S,\n    (∀ I : Ideal S, I.IsMaximal →\n      kmvMultiplicativelyEquivalent (S ⧸ I) (kmvQuotientProduct I A.mul) (kmvQuotientProduct I B.mul)) →\n    kmvMultiplicativelyEquivalent S A.mul B.mul\n",
+    "state": "preparing",
+    "target_digest": "9dd44c69a0e9b015928e43a570f9ca039768524fd5a53b5772fc47f0112bdf4a"
+  },
+  "target_id": "proposition"
+}
